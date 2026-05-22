@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-success">
+  <div class="container">
+    <span class="navbar-brand">Halaman Pembayaran</span>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h3 class="mb-3">Detail Pembelian</h3>
+
+    <p><strong>Produk:</strong> <span id="produk"></span></p>
+
+    <div class="mb-3">
+      <label class="form-label">Nama Lengkap</label>
+      <input type="text" class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Alamat</label>
+      <textarea class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Metode Pembayaran</label>
+      <select class="form-select">
+        <option>Transfer Bank</option>
+        <option>E-Wallet</option>
+        <option>COD</option>
+      </select>
+    </div>
+
+    <button class="btn btn-success w-100" onclick="bayar()">Bayar Sekarang</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById("produk").innerText =
+    localStorage.getItem("produkDipilih");
+
+  function bayar() {
+    alert("Pembayaran berhasil! 🎉");
+    window.location.href = "index.html";
+  }
+</script>
+
+</body>
+</html>

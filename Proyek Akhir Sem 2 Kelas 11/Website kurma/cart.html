@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Keranjang</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-success">
+  <div class="container">
+    <span class="navbar-brand">🛒 Keranjang Belanja</span>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h3>Daftar Produk</h3>
+  <ul id="cartList" class="list-group mb-3"></ul>
+
+  <button class="btn btn-success" onclick="checkout()">Checkout</button>
+  <button class="btn btn-danger" onclick="hapusSemua()">Hapus Semua</button>
+</div>
+
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let list = document.getElementById("cartList");
+
+  function tampilkan() {
+    list.innerHTML = "";
+    cart.forEach((item, index) => {
+      list.innerHTML += `
+        <li class="list-group-item d-flex justify-content-between">
+          ${item}
+          <button class="btn btn-sm btn-danger" onclick="hapus(${index})">Hapus</button>
+        </li>
+      `;
+    });
+  }
+
+  function hapus(i) {
+    cart.splice(i, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    tampilkan();
+  }
+
+  function hapusSemua() {
+    localStorage.removeItem("cart");
+    cart = [];
+    tampilkan();
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      alert("Keranjang kosong!");
+      return;
+    }
+    localStorage.setItem("produkDipilih", cart.join(", "));
+    window.location.href = "payment.html";
+  }
+
+  tampilkan();
+</script>
+
+</body>
+</html>

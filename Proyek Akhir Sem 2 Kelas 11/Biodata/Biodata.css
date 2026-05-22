@@ -1,0 +1,36 @@
+.container {
+    padding: 10px;
+    margin-top: 20px;
+    border: 2px solid #000;
+    border-radius: 10px;
+    background-color: cyan
+
+}
+.row {
+    padding: 5px;
+    margin-bottom: 15px;
+    justify-content: center;
+}
+
+.col-lg-3{
+    padding: 10px;
+    border: 3px solid black;
+    background: lightcyan;
+}
+
+.col-lg-5{
+    padding: 10px;
+    border: 3px solid black;
+    background: lightcyan;
+}
+
+.col-lg-4{
+    padding: 10px;
+    border: 3px solid black;
+    background: lightcyan;
+}
+
+h1, h2, h3, p, ol, li, button {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+

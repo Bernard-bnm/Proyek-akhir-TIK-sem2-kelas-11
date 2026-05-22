@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JALINDO: Jalan-Jalan Keliling Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Jalindo.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-overlay">
+      <h1>JALINDO</h1>
+      <p class="subtitle">Jalan-Jalan Keliling Indonesia</p>
+    </div>
+  </header>
+
+  <nav class="topnav">
+    <button data-page="home" class="nav-btn active">Beranda</button>
+    <button data-page="cities" class="nav-btn">Profil Kota</button>
+    <button data-page="quiz" class="nav-btn">Quiz Jalindo</button>
+    <button data-page="leaderboard" class="nav-btn">Leaderboard Quiz</button>
+  </nav>
+
+  <main class="container">
+    <section id="page-home" class="page active">
+      <h2>Selamat datang di JALINDO</h2>
+      <p class="lead">Pelajari profil kota-kota besar di Indonesia dan uji pengetahuanmu lewat quiz Jalindo yang menyenangkan.</p>
+
+      <div class="features">
+        <article class="card">
+          <h3>PROFIL KOTA</h3>
+          <p>Provinsi, sejarah singkat, luas wilayah, dan fun fact berbagai kota di Indonesia.</p>
+        </article>
+        <article class="card">
+          <h3>QUIZ JALINDO</h3>
+          <p>Menguji pengetahuanmu mengenai kota-kota di Indonesia dengan dua mode yang berbeda.</p>
+        </article>
+        <article class="card">
+          <h3>LEADERBOARD QUIZ</h3>
+          <p>Simpan dan lihat skor terbaikmu dalam Quiz Jalindo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="page-cities" class="page">
+      <h2>PROFIL KOTA</h2>
+      <div id="city-list" class="grid"></div>
+
+      <div id="city-detail" class="detail hidden">
+        <button id="close-detail" class="small ghost">Tutup</button>
+        <h3 id="detail-name"></h3>
+        <div class="meta">
+          <div><strong>Provinsi:</strong> <span id="detail-prov"></span></div>
+          <div><strong>Tahun berdiri:</strong> <span id="detail-year"></span></div>
+          <div><strong>Luas:</strong> <span id="detail-area"></span></div>
+          <div><strong>Populasi:</strong> <span id="detail-pop"></span></div>
+        </div>
+        <p id="detail-desc"></p>
+        <p class="fact"><strong>Fun fact:</strong> <span id="detail-fact"></span></p>
+      </div>
+    </section>
+
+    <section id="page-quiz" class="page">
+      <h2>QUIZ JALINDO</h2>
+      <div class="quiz-modes">
+        <button class="mode-btn" data-mode="funfact">Funfact Quiz</button>
+        <button class="mode-btn" data-mode="landmark">Landmark Quiz</button>
+      </div>
+
+      <div id="quiz-area" class="hidden">
+        <div class="quiz-header">
+          <div>Mode: <strong id="quiz-mode-label"></strong></div>
+          <div>Waktu: <span id="quiz-timer">00:00</span></div>
+          <div>Skor: <span id="quiz-score">0</span></div>
+        </div>
+
+        <div id="question-box" class="card large">
+          <div id="question-text" class="question"></div>
+          <div id="options" class="options"></div>
+        </div>
+
+        <div class="quiz-controls">
+          <button id="next-q" class="btn ghost">Lewati</button>
+          <button id="end-quiz" class="btn">Selesai</button>
+        </div>
+      </div>
+
+      <div id="quiz-start-cta" class="cta">Pilih mode quiz untuk memulai.</div>
+    </section>
+
+    <section id="page-leaderboard" class="page">
+      <h2>LEADERBOARD QUIZ</h2>
+      <ol id="leaderboard-list" class="leaderboard"></ol>
+      <button id="reset-board" class="small ghost">Reset Leaderboard</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© JALINDO: Jalan-Jalan Keliling Indonesia</small>
+  </footer>
+
+  <script src="Jalindo.js"></script>
+</body>
+</html>
